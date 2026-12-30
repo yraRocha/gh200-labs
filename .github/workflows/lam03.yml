@@ -1,0 +1,42 @@
+name: GH200 - Lab 03
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Deployment environment
+        required: true
+        type: choice
+        default: dev
+        options:
+          - dev
+          - hml
+          - prod
+
+  push:
+    branches:
+      - main
+      - 'feature/**'
+
+jobs:
+  build:
+    runs-on: [self-hosted, homelab]
+
+    steps:
+      - name: Show context
+        run: |
+          echo "Event: $GITHUB_EVENT_NAME"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Commit: $GITHUB_SHA"
+          echo "Actor: $GITHUB_ACTOR"
+
+  deploy:
+    needs: build
+
+    if: github.event_name == 'workflow_dispatch' && inputs.environment == 'prod'
+
+    runs-on: [self-hosted, homelab]
+
+    steps:
+      - name: Deploy
+        run: echo "Deploy em produção"
