@@ -21,6 +21,7 @@ on:
 jobs:
   build:
     runs-on: [self-hosted, homelab]
+    if: inputs.environment == 'prod'
 
     steps:
       - name: Show context
